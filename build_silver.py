@@ -24,6 +24,8 @@ is_aws = df["cloud_vendor"] == "AWS"
 df.loc[is_aws, "account_key"] = df.loc[is_aws, "account_key"].str.replace("-", "", regex=False)
 
 df["usage_month"] = "2026-11"
+df["cost_category"] = "Usage"
+df.loc[df["service_name"].str.contains("Commitment Expiration", case=False, na=False), "cost_category"] = "Commitment event"
 df["source_system"] = "cloudability"
 df["pulled_at_utc"] = bronze["pulled_at_utc"]
 
