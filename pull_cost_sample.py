@@ -16,7 +16,7 @@ params = {
     "start_date": "2026-11-01",
     "end_date": "2026-11-30",
     "dimensions": "vendor,vendor_account_identifier,vendor_account_name",
-    "metrics": "unblended_cost",
+    "metrics": "total_amortized_cost",
     "limit": 10,
 }
 
