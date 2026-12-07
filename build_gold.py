@@ -7,7 +7,7 @@ os.makedirs("data/gold", exist_ok=True)
 dim_account = df[["cloud_vendor", "account_key", "account_id_raw", "account_name"]].drop_duplicates(
     subset=["cloud_vendor", "account_key"]
 ).copy()
-dim_account["owner_id"] = None
+dim_account["owner_id"] = "Unassigned"
 dim_account["business_group"] = "Unallocated"
 
 fact_cost = df[[
